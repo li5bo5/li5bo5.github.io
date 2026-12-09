@@ -309,7 +309,7 @@
       const user = await userRes.json();
       const repos = await reposRes.json();
       const nonForks = repos.filter(function (r) {
-        return !r.fork && r.name !== data.profile.domain;
+        return !r.fork && r.name !== (data.profile.repoName || "li5bo5.github.io");
       });
       const stars = nonForks.reduce(function (acc, r) {
         return acc + (r.stargazers_count || 0);
@@ -418,7 +418,11 @@
           '" target="_blank" rel="noopener noreferrer">https://github.com/li5bo5</a></span></div>'
       );
       appendLine(
-        '<div class="term-kv"><span class="term-k">Homepage</span><span>https://li5bo5.github.io</span></div>'
+        '<div class="term-kv"><span class="term-k">Homepage</span><span><a class="term-link" href="https://' +
+          escapeHtml(data.profile.domain) +
+          '" target="_blank" rel="noopener noreferrer">https://' +
+          escapeHtml(data.profile.domain) +
+          "</a></span></div>"
       );
       if (data.profile.email) {
         appendLine('<div class="term-kv"><span class="term-k">Email</span><span>' + escapeHtml(data.profile.email) + "</span></div>");

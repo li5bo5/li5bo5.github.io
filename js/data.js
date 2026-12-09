@@ -7,7 +7,8 @@ window.SITE_DATA = {
   profile: {
     name: "Li5Bo5",
     username: "li5bo5",
-    domain: "li5bo5.github.io",
+    domain: "www.li5bo5.dpdns.org",
+    repoName: "li5bo5.github.io",
     avatar: "assets/avatar.jpg",
     headline: "专注极低内存的 Windows 11 原生桌面工具与自动化脚本",
     summary:
