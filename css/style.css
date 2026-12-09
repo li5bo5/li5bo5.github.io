@@ -21,17 +21,6 @@
   --accent-rust-soft: rgba(194, 65, 12, 0.1);
   --success: #15803D;
 
-  /* Terminal Surface (Always crisp high-contrast console inside light & dark) */
-  --term-bg: #11161F;
-  --term-header: #181F2B;
-  --term-tab: #11161F;
-  --term-border: #283344;
-  --term-ink: #E6EDF3;
-  --term-muted: #8B98A9;
-  --term-prompt: #58A6FF;
-  --term-accent: #FB923C;
-  --term-ok: #4ADE80;
-
   /* Grid Pattern */
   --grid-dot: rgba(17, 24, 39, 0.065);
 
@@ -45,7 +34,6 @@
   --radius-md: 10px;
   --radius-lg: 14px;
   --shadow-subtle: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.04);
-  --shadow-terminal: 0 12px 32px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.08);
   --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
   --transition-med: 240ms cubic-bezier(0.2, 0, 0, 1);
 }
@@ -67,13 +55,8 @@
   --accent-rust-soft: rgba(251, 146, 60, 0.15);
   --success: #4ADE80;
 
-  --term-bg: #0A0E14;
-  --term-header: #121821;
-  --term-tab: #0A0E14;
-  --term-border: #253042;
   --grid-dot: rgba(237, 242, 247, 0.06);
   --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-terminal: 0 14px 36px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(78, 161, 255, 0.08);
 }
 
 /* Base Reset */
@@ -253,15 +236,15 @@ input {
 }
 
 /* ==========================================================================
-   Hero Section — Identity + Interactive Windows Terminal Workbench
+   Hero Section — Identity + Engineering Principles
    ========================================================================== */
 .hero {
-  padding: 56px 0 48px;
+  padding: 52px 0 48px;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   gap: 40px;
   align-items: start;
 }
@@ -386,9 +369,9 @@ input {
 
 /* Compact Spec Metrics Row */
 .hero-specs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
   padding-top: 22px;
   border-top: 1px solid var(--border);
 }
@@ -413,196 +396,50 @@ input {
 }
 
 /* ==========================================================================
-   Windows Terminal Interactive Console (Signature Centerpiece)
+   Top-of-Page Engineering Principles Panel (Right Hero Column)
    ========================================================================== */
-.terminal-window {
-  background: var(--term-bg);
-  border: 1px solid var(--term-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-terminal);
-  overflow: hidden;
+.hero-principles {
+  scroll-margin-top: 84px;
+}
+
+.principles-heading {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.principles-list {
   display: flex;
   flex-direction: column;
-  min-height: 368px;
-  animation: terminalReveal 360ms cubic-bezier(0.2, 0, 0, 1) both;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-@keyframes terminalReveal {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.principle-item {
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-subtle);
 }
 
-.terminal-titlebar {
-  display: flex;
-  align-items: stretch;
-  justify-content: space-between;
-  background: var(--term-header);
-  border-bottom: 1px solid var(--term-border);
-  padding: 6px 10px 0 10px;
-  user-select: none;
-}
-
-.terminal-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px 7px;
-  background: var(--term-tab);
-  color: var(--term-ink);
-  border: 1px solid var(--term-border);
-  border-bottom: none;
-  border-radius: 7px 7px 0 0;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  margin-bottom: -1px;
-}
-
-.terminal-tab svg {
-  width: 13px;
-  height: 13px;
-  color: var(--term-prompt);
-}
-
-.win-controls {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding-bottom: 6px;
-}
-
-.win-glyph {
-  width: 28px;
-  height: 22px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--term-muted);
-  opacity: 0.75;
-}
-
-.win-glyph svg {
-  width: 11px;
-  height: 11px;
-}
-
-.terminal-body {
-  padding: 16px 18px 14px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  line-height: 1.65;
-  color: var(--term-ink);
-  flex: 1;
-  overflow-y: auto;
-  height: 236px;
-  max-height: 236px;
-  scroll-padding-top: 14px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--term-border) transparent;
-}
-
-.term-line {
-  margin-bottom: 4px;
-  word-break: break-word;
-}
-
-.term-cmd {
-  color: var(--term-ink);
-  margin-top: 8px;
-}
-
-.term-cmd:first-child {
-  margin-top: 0;
-}
-
-.term-prompt-tag {
-  color: var(--term-prompt);
+.principle-title {
+  margin: 0 0 4px;
+  font-size: 14.5px;
   font-weight: 600;
+  color: var(--ink);
 }
 
-.term-path {
-  color: var(--term-accent);
-}
-
-.term-muted {
-  color: var(--term-muted);
-}
-
-.term-ok {
-  color: var(--term-ok);
-}
-
-.term-link {
-  color: var(--term-prompt);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.term-kv {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: 8px;
-}
-
-.term-k {
-  color: var(--term-muted);
-}
-
-.terminal-input-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(255, 255, 255, 0.015);
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-}
-
-.terminal-input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  background: transparent;
-  color: var(--term-ink);
-  outline: none;
-  caret-color: var(--term-prompt);
-}
-
-.terminal-input::placeholder {
-  color: #6B7788;
-}
-
-.terminal-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 10px 14px 12px;
-  border-top: 1px solid var(--term-border);
-  background: var(--term-header);
-}
-
-.term-chip {
-  padding: 5px 10px;
-  min-height: 30px;
-  border-radius: 5px;
-  border: 1px solid var(--term-border);
-  background: var(--term-bg);
-  color: #C7D2E0;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  cursor: pointer;
-  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
-}
-
-.term-chip:hover {
-  border-color: var(--term-prompt);
-  color: #FFFFFF;
+.principle-detail {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--ink-muted);
 }
 
 /* ==========================================================================
@@ -918,58 +755,14 @@ input {
 }
 
 /* ==========================================================================
-   Engineering Principles & Tech Stack Split
+   Tech Stack & Language Distribution
    ========================================================================== */
-.craft-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 32px;
-  align-items: start;
-}
-
-.principles-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.principle-item {
-  padding: 18px 20px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-}
-
-.principle-title {
-  margin: 0 0 6px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.principle-detail {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.65;
-  color: var(--ink-muted);
-}
-
 .stack-panel {
   padding: 22px 24px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-subtle);
-}
-
-.stack-panel-title {
-  margin: 0 0 14px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--ink);
 }
 
 .lang-bar {
@@ -979,7 +772,7 @@ input {
   overflow: hidden;
   gap: 2px;
   background: var(--surface-subtle);
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .lang-bar-seg {
@@ -988,9 +781,9 @@ input {
 }
 
 .lang-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 32px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1003,11 +796,6 @@ input {
   gap: 12px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
-}
-
-.lang-row:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
 }
 
 .lang-row-left {
@@ -1078,8 +866,7 @@ input {
    Responsive Breakpoints (1024px, 768px, 375px)
    ========================================================================== */
 @media (max-width: 960px) {
-  .hero-grid,
-  .craft-grid {
+  .hero-grid {
     grid-template-columns: 1fr;
     gap: 28px;
   }
@@ -1127,11 +914,16 @@ input {
   }
 
   .hero-specs {
-    gap: 8px;
+    gap: 28px;
   }
 
   .spec-value {
     font-size: 18px;
+  }
+
+  .lang-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .repo-row {
@@ -1158,22 +950,6 @@ input {
 
   .repo-lang-cell {
     grid-area: lang;
-  }
-
-  .terminal-window {
-    min-height: 310px;
-  }
-
-  .terminal-body {
-    font-size: 12px;
-    padding: 14px 14px 12px;
-    height: 214px;
-    max-height: 214px;
-  }
-
-  .term-kv {
-    grid-template-columns: 74px minmax(0, 1fr);
-    gap: 6px;
   }
 }
 

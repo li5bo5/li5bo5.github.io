@@ -1,7 +1,7 @@
 /**
  * Li5Bo5 个人主页唯一数据源
- * 修改这里的文案、项目列表或社交链接，刷新页面即可生效。
- * 默认零外部网络请求，保证国内秒开；终端内执行 `sync` 可按需向 GitHub API 刷新最新统计。
+ * 修改这里的文案、项目列表或社交链接，推送到 GitHub 后即自动生效。
+ * 零外部网络请求，保证国内秒开。
  */
 window.SITE_DATA = {
   profile: {
@@ -12,13 +12,12 @@ window.SITE_DATA = {
     avatar: "assets/avatar.jpg",
     headline: "专注极低内存的 Windows 11 原生桌面工具与自动化脚本",
     summary:
-      "自 2014 年活跃于 GitHub。偏爱用 Rust、Win32、Direct2D、Slint 与 C# 打磨轻量、无负担、常驻内存以 MB 计的效率软件，也写 Go、Python 与 PowerShell 解决日常网络和自动化问题。",
+      "偏爱用 Rust、Win32、Direct2D、Slint 与 C# 打磨轻量、无负担、常驻内存以 MB 计的效率软件，也写 Go、Python 与 PowerShell 解决日常网络和自动化问题。",
     githubUrl: "https://github.com/li5bo5",
     repoUrl: "https://github.com/li5bo5/li5bo5.github.io",
     // 如后续想公开邮箱或其他主页，直接填在这里即可自动显示
     email: "",
     blogUrl: "",
-    joinedYear: 2014,
     snapshotDate: "2026-12-09",
     stats: {
       stars: 261,
